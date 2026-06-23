@@ -5,6 +5,7 @@ import express from "express";
 import NotFoundError from "./errors/not-found.error.js";
 import errorHandlerMiddleware from "./middleware/error-handler.middleware.js";
 import connectDB from "./db/connect.js";
+import sendEmail from "./controllers/sendEmail.controller.js";
 
 const app = express();
 
@@ -16,8 +17,12 @@ app.use(express.json());
 
 // Routes
 app.get("/", (_, res) => {
-  res.json({ message: "Sending email with Node/ExpressJs 📧", status: 200 });
+  res.send(
+    '<h2>Sending email with Node/ExpressJs 🟢</h2>  <a href="/send">send mail 📧</a>',
+  );
 });
+
+app.get("/send", sendEmail); // main-route
 
 // Error handling middleware
 app.use(NotFoundError);
