@@ -1,3 +1,4 @@
+![alt text](image.png)
 
 # 1. Why do we need emails in a web application? 🟢📧
 
