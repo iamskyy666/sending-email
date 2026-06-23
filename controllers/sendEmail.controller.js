@@ -1,6 +1,9 @@
 import nodeMailer from "nodemailer";
+import sgMail from "@sendgrid/mail";
 
-const sendEmail = async (req, res) => {
+//! HANDLE ERRORS ACCORDINGLY, IF NEEDED (try-catch)
+
+const sendEmailEthereal = async (_, res) => {
   let testAccount = await nodeMailer.createTestAccount();
 
   // Nodemailer configuration - Ethereal (for testing)
@@ -24,4 +27,19 @@ const sendEmail = async (req, res) => {
   res.json(info);
 };
 
-export default sendEmail;
+const sendEmailSendgrid = async (_, res) => {
+  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+
+  const msg = {
+    to: "banerjeesoumadip5991@gmail.com", // Change to your recipient
+    from: "soumadipbanerjeemoocs@gmail.com", // Change to your verified sender
+    subject: "Sending with SendGrid is Fun",
+    text: "and easy to do anywhere, even with Node.js",
+    html: "<strong>and easy to do anywhere, even with Node.js</strong>",
+  };
+
+  const info = await sgMail.send(msg);
+  res.json(info);
+};
+
+export { sendEmailEthereal, sendEmailSendgrid };
